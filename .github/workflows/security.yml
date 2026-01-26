@@ -1,0 +1,22 @@
+name: Security scan
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy-fs:
+    name: Trivy scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          severity: 'HIGH,CRITICAL'
