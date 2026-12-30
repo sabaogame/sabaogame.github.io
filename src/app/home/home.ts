@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
+import {GamesMenu} from './games-menu/games-menu';
 
 @Component({
   selector: 'app-home',
   imports: [
-    NgOptimizedImage
+    NgOptimizedImage,
+    GamesMenu
   ],
   templateUrl: './home.html',
   styleUrl: './home.css',
